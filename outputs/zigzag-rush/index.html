@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#070816" />
+  <title>ZigZag Rush</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell" aria-label="ZigZag Rush">
+    <canvas id="gameCanvas" aria-label="Game canvas"></canvas>
+
+    <div class="top-hud">
+      <div class="hud-pill">
+        <span>Score</span>
+        <strong id="scoreText">0</strong>
+      </div>
+      <button class="icon-button" id="pauseButton" aria-label="Pause game" title="Pause"><i></i><i></i></button>
+    </div>
+
+    <section class="overlay active" id="menuScreen">
+      <div class="brand">
+        <div class="logo">ZZ</div>
+        <p>Neon Arcade</p>
+        <h1>ZigZag Rush</h1>
+        <span>Tap to turn. Stay on the neon edge.</span>
+      </div>
+      <div class="panel">
+        <div class="stat"><span>Best</span><strong id="menuBestScore">0</strong></div>
+        <div class="skins" id="skinStrip" aria-label="Player skins"></div>
+        <button class="primary-button" id="playButton">Play</button>
+        <button class="secondary-button" id="dailyButton">Daily Reward</button>
+        <div class="mini-actions">
+          <button id="challengeButton">Challenge</button>
+          <button id="missionsButton">Missions</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="overlay" id="pauseScreen">
+      <div class="panel compact">
+        <p>Paused</p>
+        <h2>Ready?</h2>
+        <button class="primary-button" id="resumeButton">Resume</button>
+        <button class="secondary-button" id="restartFromPauseButton">Restart</button>
+        <button class="ghost-button" id="menuFromPauseButton">Menu</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="gameOverScreen">
+      <div class="panel compact">
+        <p>Run Over</p>
+        <h2 id="finalScore">0</h2>
+        <div class="stats">
+          <div><span>Best</span><strong id="gameOverBest">0</strong></div>
+          <div><span>Combo</span><strong id="gameOverCombo">0x</strong></div>
+        </div>
+        <button class="primary-button" id="reviveButton">Watch Ad to Continue</button>
+        <button class="secondary-button" id="restartButton">Restart</button>
+        <button class="ghost-button" id="menuButton">Menu</button>
+      </div>
+    </section>
+
+    <div class="combo-pop" id="comboPop"></div>
+    <div class="toast" id="toast"></div>
+    <div class="reward" id="rewardPopup"><strong id="rewardTitle">Reward</strong><span id="rewardText">Unlocked</span></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
